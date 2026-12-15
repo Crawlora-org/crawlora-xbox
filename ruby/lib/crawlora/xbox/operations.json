@@ -1,0 +1,1312 @@
+{
+  "platform": "xbox",
+  "operationCount": 5,
+  "operationIds": [
+    "xbox-browse",
+    "xbox-collection",
+    "xbox-game",
+    "xbox-reviews",
+    "xbox-search"
+  ],
+  "methods": {
+    "browse": "xbox-browse",
+    "collection": "xbox-collection",
+    "game": "xbox-game",
+    "reviews": "xbox-reviews",
+    "search": "xbox-search"
+  },
+  "operations": {
+    "xbox-browse": {
+      "id": "xbox-browse",
+      "method": "GET",
+      "path": "/xbox/browse",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "relevance",
+            "release_date_desc",
+            "most_popular",
+            "price_asc",
+            "price_desc",
+            "most_wishlisted",
+            "discount_desc",
+            "title_asc",
+            "title_desc"
+          ]
+        },
+        {
+          "name": "genre",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "Action & adventure",
+            "Card & board",
+            "Casino",
+            "Classics",
+            "Companion",
+            "Educational",
+            "Family & kids",
+            "Fighting",
+            "Multi-Player Online Battle Arena",
+            "Music",
+            "Other",
+            "Platformer",
+            "Puzzle & trivia",
+            "Racing & flying",
+            "Role playing",
+            "Shooter",
+            "Simulation",
+            "Sports",
+            "Strategy",
+            "Tools",
+            "Word"
+          ]
+        },
+        {
+          "name": "price",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "OnSale",
+            "0",
+            "0.01To5",
+            "5To10",
+            "10To20",
+            "20To40",
+            "40To60",
+            "60To"
+          ]
+        },
+        {
+          "name": "platform",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "XboxSeriesX|S",
+            "XboxOne",
+            "PC",
+            "Handheld",
+            "CloudGaming",
+            "XboxPlayAnywhere"
+          ]
+        },
+        {
+          "name": "subscription",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "CFQ7TTC0KHS0",
+            "CFQ7TTC0P85B",
+            "CFQ7TTC0K5DJ",
+            "CFQ7TTC0K6L8",
+            "CFQ7TTC0KGQ8",
+            "CFQ7TTC0K5DH",
+            "CFQ7TTC0QH5H"
+          ]
+        },
+        {
+          "name": "age_rating",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "ESRB:EC",
+            "ESRB:E",
+            "ESRB:E10",
+            "ESRB:T",
+            "ESRB:M",
+            "ESRB:AO",
+            "ESRB:RPEveryone",
+            "ESRB:RPMature",
+            "ESRB:RPTeen",
+            "ESRB:UR"
+          ]
+        },
+        {
+          "name": "multiplayer",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "CrossPlatformMultiplayer",
+            "CrossPlatformCoop",
+            "SinglePlayer",
+            "OnlineMultiplayerWithGold",
+            "CoopSupportOnline",
+            "CoopSupportLocal",
+            "LocalMultiplayer"
+          ]
+        },
+        {
+          "name": "technical_features",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "CapabilityXboxEnhanced",
+            "ConsoleGen9Optimized",
+            "ConsoleCrossGen",
+            "Capability4k",
+            "CapabilityHDR",
+            "60fps",
+            "120fps",
+            "RayTracing"
+          ]
+        },
+        {
+          "name": "handheld_compatibility",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "VERIFIED",
+            "PLAYABLE",
+            "UNSUPPORTED",
+            "UNKNOWN"
+          ]
+        },
+        {
+          "name": "supported_language",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "ar-SA",
+            "zh-CN",
+            "zh-TW",
+            "cs-CZ",
+            "da-DK",
+            "nl-NL",
+            "en-GB",
+            "en-US",
+            "fi-FI",
+            "fr-FR",
+            "de-DE",
+            "el-GR",
+            "he-IL",
+            "hu-HU",
+            "it-IT",
+            "ja-JP",
+            "ko-KR",
+            "nb-NO",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "sk-SK",
+            "es-MX",
+            "es-ES",
+            "sv-SE",
+            "tr-TR"
+          ]
+        },
+        {
+          "name": "accessibility",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "AccessibilityOnLaunch",
+            "AdjustableDifficulty",
+            "OnDemandTutorials",
+            "Pausable",
+            "ProgressSavingOptions",
+            "MonoSound",
+            "CustomVolumeControls",
+            "NarratedGameMenus",
+            "StereoSound",
+            "SpatialAudio",
+            "SteadyCamera",
+            "ContrastOptions",
+            "ColorOptions",
+            "SubtitleOptions",
+            "AdjustableTextSize",
+            "AdjustableInputSensitivity",
+            "BasicInputRemapping",
+            "TtsSttCommunications",
+            "InputRemapping",
+            "PlayableWithButtonsOnly",
+            "FullKeyboardSupport",
+            "PlayableWithMouseOnly",
+            "PlayableWithTouchOnly",
+            "NoButtonHolds",
+            "PlayableWithoutMotionControls",
+            "NoQuickTimeEvents",
+            "PlayableWithoutTouchControls",
+            "SingleStickGameplay",
+            "StickInversion"
+          ]
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Opaque pagination cursor from a previous response's next_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "default": "relevance",
+          "description": "Sort order",
+          "enum": [
+            "relevance",
+            "release_date_desc",
+            "most_popular",
+            "price_asc",
+            "price_desc",
+            "most_wishlisted",
+            "discount_desc",
+            "title_asc",
+            "title_desc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Genre filter (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "Action & adventure",
+              "Card & board",
+              "Casino",
+              "Classics",
+              "Companion",
+              "Educational",
+              "Family & kids",
+              "Fighting",
+              "Multi-Player Online Battle Arena",
+              "Music",
+              "Other",
+              "Platformer",
+              "Puzzle & trivia",
+              "Racing & flying",
+              "Role playing",
+              "Shooter",
+              "Simulation",
+              "Sports",
+              "Strategy",
+              "Tools",
+              "Word"
+            ],
+            "type": "string"
+          },
+          "name": "genre",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Price-band filter (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "OnSale",
+              "0",
+              "0.01To5",
+              "5To10",
+              "10To20",
+              "20To40",
+              "40To60",
+              "60To"
+            ],
+            "type": "string"
+          },
+          "name": "price",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Platform filter (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "XboxSeriesX|S",
+              "XboxOne",
+              "PC",
+              "Handheld",
+              "CloudGaming",
+              "XboxPlayAnywhere"
+            ],
+            "type": "string"
+          },
+          "name": "platform",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Subscription filter, by the subscription's own product id (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "CFQ7TTC0KHS0",
+              "CFQ7TTC0P85B",
+              "CFQ7TTC0K5DJ",
+              "CFQ7TTC0K6L8",
+              "CFQ7TTC0KGQ8",
+              "CFQ7TTC0K5DH",
+              "CFQ7TTC0QH5H"
+            ],
+            "type": "string"
+          },
+          "name": "subscription",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "ESRB age-rating filter (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "ESRB:EC",
+              "ESRB:E",
+              "ESRB:E10",
+              "ESRB:T",
+              "ESRB:M",
+              "ESRB:AO",
+              "ESRB:RPEveryone",
+              "ESRB:RPMature",
+              "ESRB:RPTeen",
+              "ESRB:UR"
+            ],
+            "type": "string"
+          },
+          "name": "age_rating",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Multiplayer-mode filter (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "CrossPlatformMultiplayer",
+              "CrossPlatformCoop",
+              "SinglePlayer",
+              "OnlineMultiplayerWithGold",
+              "CoopSupportOnline",
+              "CoopSupportLocal",
+              "LocalMultiplayer"
+            ],
+            "type": "string"
+          },
+          "name": "multiplayer",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Technical-feature filter (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "CapabilityXboxEnhanced",
+              "ConsoleGen9Optimized",
+              "ConsoleCrossGen",
+              "Capability4k",
+              "CapabilityHDR",
+              "60fps",
+              "120fps",
+              "RayTracing"
+            ],
+            "type": "string"
+          },
+          "name": "technical_features",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Handheld compatibility filter (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "VERIFIED",
+              "PLAYABLE",
+              "UNSUPPORTED",
+              "UNKNOWN"
+            ],
+            "type": "string"
+          },
+          "name": "handheld_compatibility",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Supported-language filter, by BCP-47 tag (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "ar-SA",
+              "zh-CN",
+              "zh-TW",
+              "cs-CZ",
+              "da-DK",
+              "nl-NL",
+              "en-GB",
+              "en-US",
+              "fi-FI",
+              "fr-FR",
+              "de-DE",
+              "el-GR",
+              "he-IL",
+              "hu-HU",
+              "it-IT",
+              "ja-JP",
+              "ko-KR",
+              "nb-NO",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "sk-SK",
+              "es-MX",
+              "es-ES",
+              "sv-SE",
+              "tr-TR"
+            ],
+            "type": "string"
+          },
+          "name": "supported_language",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Accessibility-feature filter (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "AccessibilityOnLaunch",
+              "AdjustableDifficulty",
+              "OnDemandTutorials",
+              "Pausable",
+              "ProgressSavingOptions",
+              "MonoSound",
+              "CustomVolumeControls",
+              "NarratedGameMenus",
+              "StereoSound",
+              "SpatialAudio",
+              "SteadyCamera",
+              "ContrastOptions",
+              "ColorOptions",
+              "SubtitleOptions",
+              "AdjustableTextSize",
+              "AdjustableInputSensitivity",
+              "BasicInputRemapping",
+              "TtsSttCommunications",
+              "InputRemapping",
+              "PlayableWithButtonsOnly",
+              "FullKeyboardSupport",
+              "PlayableWithMouseOnly",
+              "PlayableWithTouchOnly",
+              "NoButtonHolds",
+              "PlayableWithoutMotionControls",
+              "NoQuickTimeEvents",
+              "PlayableWithoutTouchControls",
+              "SingleStickGameplay",
+              "StickInversion"
+            ],
+            "type": "string"
+          },
+          "name": "accessibility",
+          "type": "array"
+        },
+        {
+          "default": "en-US",
+          "description": "Display locale (BCP-47)",
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "xbox-collection": {
+      "id": "xbox-collection",
+      "method": "GET",
+      "path": "/xbox/collection",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "TopFreeGames",
+            "TopPaidGames",
+            "OptimizedSeriesXS",
+            "XboxPlayAnywhere"
+          ]
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Curated collection to fetch",
+          "enum": [
+            "TopFreeGames",
+            "TopPaidGames",
+            "OptimizedSeriesXS",
+            "XboxPlayAnywhere"
+          ],
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "TopFreeGames"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous response's next_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "default": "en-US",
+          "description": "Display locale (BCP-47)",
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "xbox-game": {
+      "id": "xbox-game",
+      "method": "GET",
+      "path": "/xbox/game",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "product_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Xbox catalog product id",
+          "in": "query",
+          "name": "product_id",
+          "required": true,
+          "type": "string",
+          "x-example": "9PK3G146XXVF"
+        },
+        {
+          "default": "en-US",
+          "description": "Display locale (BCP-47)",
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "xbox-reviews": {
+      "id": "xbox-reviews",
+      "method": "GET",
+      "path": "/xbox/reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "product_id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "item_count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "order_by",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "MostHelpful",
+            "MostRecent"
+          ]
+        },
+        {
+          "name": "star_filter",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Xbox catalog product id",
+          "in": "query",
+          "name": "product_id",
+          "required": true,
+          "type": "string",
+          "x-example": "BT5P2X999VH2"
+        },
+        {
+          "default": 10,
+          "description": "Number of reviews to return (1-25)",
+          "in": "query",
+          "name": "item_count",
+          "type": "integer"
+        },
+        {
+          "default": "MostHelpful",
+          "description": "Review sort order",
+          "enum": [
+            "MostHelpful",
+            "MostRecent"
+          ],
+          "in": "query",
+          "name": "order_by",
+          "type": "string"
+        },
+        {
+          "description": "Only return reviews with this exact star rating (1-5); omit for all ratings",
+          "in": "query",
+          "name": "star_filter",
+          "type": "integer"
+        },
+        {
+          "default": "en-US",
+          "description": "Display locale (BCP-47)",
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "xbox-search": {
+      "id": "xbox-search",
+      "method": "GET",
+      "path": "/xbox/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "query",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "games",
+            "addons",
+            "hardware"
+          ]
+        },
+        {
+          "name": "cursor",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "relevance",
+            "release_date_desc",
+            "most_popular",
+            "price_asc",
+            "price_desc",
+            "most_wishlisted",
+            "discount_desc",
+            "title_asc",
+            "title_desc"
+          ]
+        },
+        {
+          "name": "genre",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "Action & adventure",
+            "Card & board",
+            "Casino",
+            "Classics",
+            "Companion",
+            "Educational",
+            "Family & kids",
+            "Fighting",
+            "Multi-Player Online Battle Arena",
+            "Music",
+            "Other",
+            "Platformer",
+            "Puzzle & trivia",
+            "Racing & flying",
+            "Role playing",
+            "Shooter",
+            "Simulation",
+            "Sports",
+            "Strategy",
+            "Tools",
+            "Word"
+          ]
+        },
+        {
+          "name": "price",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "OnSale",
+            "0",
+            "0.01To5",
+            "5To10",
+            "10To20",
+            "20To40",
+            "40To60",
+            "60To"
+          ]
+        },
+        {
+          "name": "platform",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "XboxSeriesX|S",
+            "XboxOne",
+            "PC",
+            "Handheld",
+            "CloudGaming",
+            "XboxPlayAnywhere"
+          ]
+        },
+        {
+          "name": "subscription",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "CFQ7TTC0KHS0",
+            "CFQ7TTC0P85B",
+            "CFQ7TTC0K5DJ",
+            "CFQ7TTC0K6L8",
+            "CFQ7TTC0KGQ8",
+            "CFQ7TTC0K5DH",
+            "CFQ7TTC0QH5H"
+          ]
+        },
+        {
+          "name": "age_rating",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "ESRB:EC",
+            "ESRB:E",
+            "ESRB:E10",
+            "ESRB:T",
+            "ESRB:M",
+            "ESRB:AO",
+            "ESRB:RPEveryone",
+            "ESRB:RPMature",
+            "ESRB:RPTeen",
+            "ESRB:UR"
+          ]
+        },
+        {
+          "name": "multiplayer",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "CrossPlatformMultiplayer",
+            "CrossPlatformCoop",
+            "SinglePlayer",
+            "OnlineMultiplayerWithGold",
+            "CoopSupportOnline",
+            "CoopSupportLocal",
+            "LocalMultiplayer"
+          ]
+        },
+        {
+          "name": "technical_features",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "CapabilityXboxEnhanced",
+            "ConsoleGen9Optimized",
+            "ConsoleCrossGen",
+            "Capability4k",
+            "CapabilityHDR",
+            "60fps",
+            "120fps",
+            "RayTracing"
+          ]
+        },
+        {
+          "name": "handheld_compatibility",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "VERIFIED",
+            "PLAYABLE",
+            "UNSUPPORTED",
+            "UNKNOWN"
+          ]
+        },
+        {
+          "name": "supported_language",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "ar-SA",
+            "zh-CN",
+            "zh-TW",
+            "cs-CZ",
+            "da-DK",
+            "nl-NL",
+            "en-GB",
+            "en-US",
+            "fi-FI",
+            "fr-FR",
+            "de-DE",
+            "el-GR",
+            "he-IL",
+            "hu-HU",
+            "it-IT",
+            "ja-JP",
+            "ko-KR",
+            "nb-NO",
+            "pl-PL",
+            "pt-BR",
+            "pt-PT",
+            "ru-RU",
+            "sk-SK",
+            "es-MX",
+            "es-ES",
+            "sv-SE",
+            "tr-TR"
+          ]
+        },
+        {
+          "name": "accessibility",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array",
+          "enum": [
+            "AccessibilityOnLaunch",
+            "AdjustableDifficulty",
+            "OnDemandTutorials",
+            "Pausable",
+            "ProgressSavingOptions",
+            "MonoSound",
+            "CustomVolumeControls",
+            "NarratedGameMenus",
+            "StereoSound",
+            "SpatialAudio",
+            "SteadyCamera",
+            "ContrastOptions",
+            "ColorOptions",
+            "SubtitleOptions",
+            "AdjustableTextSize",
+            "AdjustableInputSensitivity",
+            "BasicInputRemapping",
+            "TtsSttCommunications",
+            "InputRemapping",
+            "PlayableWithButtonsOnly",
+            "FullKeyboardSupport",
+            "PlayableWithMouseOnly",
+            "PlayableWithTouchOnly",
+            "NoButtonHolds",
+            "PlayableWithoutMotionControls",
+            "NoQuickTimeEvents",
+            "PlayableWithoutTouchControls",
+            "SingleStickGameplay",
+            "StickInversion"
+          ]
+        },
+        {
+          "name": "locale",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search keyword",
+          "in": "query",
+          "name": "query",
+          "required": true,
+          "type": "string",
+          "x-example": "halo"
+        },
+        {
+          "default": "games",
+          "description": "Result category",
+          "enum": [
+            "games",
+            "addons",
+            "hardware"
+          ],
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "description": "Opaque pagination cursor from a previous response's next_cursor",
+          "in": "query",
+          "name": "cursor",
+          "type": "string"
+        },
+        {
+          "default": "relevance",
+          "description": "Sort order",
+          "enum": [
+            "relevance",
+            "release_date_desc",
+            "most_popular",
+            "price_asc",
+            "price_desc",
+            "most_wishlisted",
+            "discount_desc",
+            "title_asc",
+            "title_desc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Genre filter (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "Action & adventure",
+              "Card & board",
+              "Casino",
+              "Classics",
+              "Companion",
+              "Educational",
+              "Family & kids",
+              "Fighting",
+              "Multi-Player Online Battle Arena",
+              "Music",
+              "Other",
+              "Platformer",
+              "Puzzle & trivia",
+              "Racing & flying",
+              "Role playing",
+              "Shooter",
+              "Simulation",
+              "Sports",
+              "Strategy",
+              "Tools",
+              "Word"
+            ],
+            "type": "string"
+          },
+          "name": "genre",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Price-band filter (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "OnSale",
+              "0",
+              "0.01To5",
+              "5To10",
+              "10To20",
+              "20To40",
+              "40To60",
+              "60To"
+            ],
+            "type": "string"
+          },
+          "name": "price",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Platform filter (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "XboxSeriesX|S",
+              "XboxOne",
+              "PC",
+              "Handheld",
+              "CloudGaming",
+              "XboxPlayAnywhere"
+            ],
+            "type": "string"
+          },
+          "name": "platform",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Subscription filter, by the subscription's own product id (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "CFQ7TTC0KHS0",
+              "CFQ7TTC0P85B",
+              "CFQ7TTC0K5DJ",
+              "CFQ7TTC0K6L8",
+              "CFQ7TTC0KGQ8",
+              "CFQ7TTC0K5DH",
+              "CFQ7TTC0QH5H"
+            ],
+            "type": "string"
+          },
+          "name": "subscription",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "ESRB age-rating filter (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "ESRB:EC",
+              "ESRB:E",
+              "ESRB:E10",
+              "ESRB:T",
+              "ESRB:M",
+              "ESRB:AO",
+              "ESRB:RPEveryone",
+              "ESRB:RPMature",
+              "ESRB:RPTeen",
+              "ESRB:UR"
+            ],
+            "type": "string"
+          },
+          "name": "age_rating",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Multiplayer-mode filter (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "CrossPlatformMultiplayer",
+              "CrossPlatformCoop",
+              "SinglePlayer",
+              "OnlineMultiplayerWithGold",
+              "CoopSupportOnline",
+              "CoopSupportLocal",
+              "LocalMultiplayer"
+            ],
+            "type": "string"
+          },
+          "name": "multiplayer",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Technical-feature filter (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "CapabilityXboxEnhanced",
+              "ConsoleGen9Optimized",
+              "ConsoleCrossGen",
+              "Capability4k",
+              "CapabilityHDR",
+              "60fps",
+              "120fps",
+              "RayTracing"
+            ],
+            "type": "string"
+          },
+          "name": "technical_features",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Handheld compatibility filter (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "VERIFIED",
+              "PLAYABLE",
+              "UNSUPPORTED",
+              "UNKNOWN"
+            ],
+            "type": "string"
+          },
+          "name": "handheld_compatibility",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Supported-language filter, by BCP-47 tag (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "ar-SA",
+              "zh-CN",
+              "zh-TW",
+              "cs-CZ",
+              "da-DK",
+              "nl-NL",
+              "en-GB",
+              "en-US",
+              "fi-FI",
+              "fr-FR",
+              "de-DE",
+              "el-GR",
+              "he-IL",
+              "hu-HU",
+              "it-IT",
+              "ja-JP",
+              "ko-KR",
+              "nb-NO",
+              "pl-PL",
+              "pt-BR",
+              "pt-PT",
+              "ru-RU",
+              "sk-SK",
+              "es-MX",
+              "es-ES",
+              "sv-SE",
+              "tr-TR"
+            ],
+            "type": "string"
+          },
+          "name": "supported_language",
+          "type": "array"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Accessibility-feature filter (repeatable)",
+          "in": "query",
+          "items": {
+            "enum": [
+              "AccessibilityOnLaunch",
+              "AdjustableDifficulty",
+              "OnDemandTutorials",
+              "Pausable",
+              "ProgressSavingOptions",
+              "MonoSound",
+              "CustomVolumeControls",
+              "NarratedGameMenus",
+              "StereoSound",
+              "SpatialAudio",
+              "SteadyCamera",
+              "ContrastOptions",
+              "ColorOptions",
+              "SubtitleOptions",
+              "AdjustableTextSize",
+              "AdjustableInputSensitivity",
+              "BasicInputRemapping",
+              "TtsSttCommunications",
+              "InputRemapping",
+              "PlayableWithButtonsOnly",
+              "FullKeyboardSupport",
+              "PlayableWithMouseOnly",
+              "PlayableWithTouchOnly",
+              "NoButtonHolds",
+              "PlayableWithoutMotionControls",
+              "NoQuickTimeEvents",
+              "PlayableWithoutTouchControls",
+              "SingleStickGameplay",
+              "StickInversion"
+            ],
+            "type": "string"
+          },
+          "name": "accessibility",
+          "type": "array"
+        },
+        {
+          "default": "en-US",
+          "description": "Display locale (BCP-47)",
+          "in": "query",
+          "name": "locale",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
