@@ -1,0 +1,1471 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "xbox.BrowseResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model as its own member,\nmirroring the shape of the upstream payload (arrays are aligned by index, with null for\nrows that have nothing extra). Omitted when the response models everything Xbox sent.",
+          "type": "object"
+        },
+        "has_more": {
+          "example": true,
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/xbox.GameSummary"
+          },
+          "type": "array"
+        },
+        "next_cursor": {
+          "type": "string"
+        },
+        "total_items": {
+          "example": 17620,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "xbox.CollectionResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model as its own member,\nmirroring the shape of the upstream payload (arrays are aligned by index, with null for\nrows that have nothing extra). Omitted when the response models everything Xbox sent.",
+          "type": "object"
+        },
+        "has_more": {
+          "example": true,
+          "type": "boolean"
+        },
+        "id": {
+          "example": "TopFreeGames",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/xbox.GameSummary"
+          },
+          "type": "array"
+        },
+        "next_cursor": {
+          "type": "string"
+        },
+        "title": {
+          "example": "Top free games",
+          "type": "string"
+        },
+        "total_items": {
+          "example": 500,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "xbox.ContentRating": {
+      "properties": {
+        "age": {
+          "example": 17,
+          "type": "integer"
+        },
+        "board": {
+          "example": "ESRB",
+          "type": "string"
+        },
+        "description": {
+          "example": "For ages 17 and up",
+          "type": "string"
+        },
+        "descriptors": {
+          "example": [
+            "[\"Blood and Gore\"",
+            "\"Intense Violence\"]"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "image_url": {
+          "type": "string"
+        },
+        "rating": {
+          "example": "MATURE 17+",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "xbox.GameDetail": {
+      "properties": {
+        "available_on": {
+          "example": [
+            "[\"XboxSeriesX|S\"",
+            "\"PC\"]"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "average_rating": {
+          "example": 4.5,
+          "type": "number"
+        },
+        "box_art_url": {
+          "type": "string"
+        },
+        "categories": {
+          "example": [
+            "[\"Shooter\"]"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "content_rating": {
+          "$ref": "#/definitions/xbox.ContentRating"
+        },
+        "description": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every product field Xbox sends that this entry does not model as its own\nmember, mirroring the upstream product summary: the full `images` map (every image role,\nsize and caption), `capabilities`, developer and publisher details, languages supported,\ndownload sizes, the full description and video lists on listing pages, and any field Xbox\nadds later. The matching availability and SKU summaries' unmodelled fields sit under\n`availability_summary` and `sku_summary`.",
+          "type": "object"
+        },
+        "has_add_ons": {
+          "type": "boolean"
+        },
+        "hero_art_url": {
+          "type": "string"
+        },
+        "included_with_subscription_ids": {
+          "example": [
+            "[\"CFQ7TTC0KHS0\"]"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "is_preorder": {
+          "type": "boolean"
+        },
+        "poster_url": {
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/definitions/xbox.Price"
+        },
+        "product_id": {
+          "example": "9PK3G146XXVF",
+          "type": "string"
+        },
+        "product_kind": {
+          "example": "Game",
+          "type": "string"
+        },
+        "publisher": {
+          "example": "343 Industries",
+          "type": "string"
+        },
+        "rating_count": {
+          "type": "integer"
+        },
+        "release_date_utc": {
+          "example": "2021-12-08T00:00:00Z",
+          "type": "string"
+        },
+        "short_description": {
+          "type": "string"
+        },
+        "title": {
+          "example": "Halo Infinite",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.xbox.com/en-US/games/store/game/9pk3g146xxvf",
+          "type": "string"
+        },
+        "videos": {
+          "items": {
+            "$ref": "#/definitions/xbox.Video"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "xbox.GameSummary": {
+      "properties": {
+        "available_on": {
+          "example": [
+            "[\"XboxSeriesX|S\"",
+            "\"PC\"]"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "average_rating": {
+          "example": 4.5,
+          "type": "number"
+        },
+        "box_art_url": {
+          "type": "string"
+        },
+        "categories": {
+          "example": [
+            "[\"Shooter\"]"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "content_rating": {
+          "$ref": "#/definitions/xbox.ContentRating"
+        },
+        "extras": {
+          "description": "Extras carries every product field Xbox sends that this entry does not model as its own\nmember, mirroring the upstream product summary: the full `images` map (every image role,\nsize and caption), `capabilities`, developer and publisher details, languages supported,\ndownload sizes, the full description and video lists on listing pages, and any field Xbox\nadds later. The matching availability and SKU summaries' unmodelled fields sit under\n`availability_summary` and `sku_summary`.",
+          "type": "object"
+        },
+        "hero_art_url": {
+          "type": "string"
+        },
+        "is_preorder": {
+          "type": "boolean"
+        },
+        "poster_url": {
+          "type": "string"
+        },
+        "price": {
+          "$ref": "#/definitions/xbox.Price"
+        },
+        "product_id": {
+          "example": "9PK3G146XXVF",
+          "type": "string"
+        },
+        "product_kind": {
+          "example": "Game",
+          "type": "string"
+        },
+        "publisher": {
+          "example": "343 Industries",
+          "type": "string"
+        },
+        "rating_count": {
+          "type": "integer"
+        },
+        "release_date_utc": {
+          "example": "2021-12-08T00:00:00Z",
+          "type": "string"
+        },
+        "title": {
+          "example": "Halo Infinite",
+          "type": "string"
+        },
+        "url": {
+          "example": "https://www.xbox.com/en-US/games/store/game/9pk3g146xxvf",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "xbox.Price": {
+      "properties": {
+        "currency": {
+          "example": "USD",
+          "type": "string"
+        },
+        "discount_percentage": {
+          "example": 25,
+          "type": "number"
+        },
+        "is_free": {
+          "example": false,
+          "type": "boolean"
+        },
+        "list_price": {
+          "example": 59.99,
+          "type": "number"
+        },
+        "msrp": {
+          "example": 59.99,
+          "type": "number"
+        },
+        "sale_end_date_utc": {
+          "example": "2026-10-23T03:59:59Z",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "xbox.RatingsSummary": {
+      "properties": {
+        "average_rating": {
+          "example": 3.3,
+          "type": "number"
+        },
+        "star1_count": {
+          "example": 82702,
+          "type": "integer"
+        },
+        "star2_count": {
+          "example": 8799,
+          "type": "integer"
+        },
+        "star3_count": {
+          "example": 9863,
+          "type": "integer"
+        },
+        "star4_count": {
+          "example": 12807,
+          "type": "integer"
+        },
+        "star5_count": {
+          "example": 112007,
+          "type": "integer"
+        },
+        "total_count": {
+          "example": 226178,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "xbox.Review": {
+      "properties": {
+        "device_family": {
+          "example": "Windows.Xbox",
+          "type": "string"
+        },
+        "helpful_negative": {
+          "example": 647,
+          "type": "integer"
+        },
+        "helpful_positive": {
+          "example": 16025,
+          "type": "integer"
+        },
+        "rating": {
+          "example": 5,
+          "type": "integer"
+        },
+        "review_id": {
+          "type": "string"
+        },
+        "submitted_date_time": {
+          "example": "2024-04-19T18:53:50Z",
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "title": {
+          "example": "Great game",
+          "type": "string"
+        },
+        "user_name": {
+          "example": "Ryder2010676",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "xbox.ReviewsResponse": {
+      "properties": {
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model as its own member,\nmirroring the shape of the upstream payload (arrays are aligned by index, with null for\nreviews that have nothing extra): review reply and moderation fields, user ids and\nprofile fields, ratings-summary leftovers and any field Xbox adds later.",
+          "type": "object"
+        },
+        "product_id": {
+          "example": "BT5P2X999VH2",
+          "type": "string"
+        },
+        "ratings": {
+          "$ref": "#/definitions/xbox.RatingsSummary"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/xbox.Review"
+          },
+          "type": "array"
+        },
+        "total_reviews": {
+          "example": 91078,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "xbox.SearchResponse": {
+      "properties": {
+        "category": {
+          "example": "games",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field this response does not model as its own member,\nmirroring the shape of the upstream payload (arrays are aligned by index, with null for\nrows that have nothing extra). Omitted when the response models everything Xbox sent.",
+          "type": "object"
+        },
+        "has_more": {
+          "example": true,
+          "type": "boolean"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/xbox.GameSummary"
+          },
+          "type": "array"
+        },
+        "next_cursor": {
+          "type": "string"
+        },
+        "query": {
+          "example": "halo",
+          "type": "string"
+        },
+        "total_items": {
+          "example": 41,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "xbox.Video": {
+      "properties": {
+        "height": {
+          "type": "integer"
+        },
+        "preview_image_url": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "xbox.browseResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/xbox.BrowseResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "xbox.collectionResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/xbox.CollectionResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "xbox.gameResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/xbox.GameDetail"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "xbox.reviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/xbox.ReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "xbox.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/xbox.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/xbox/browse": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of the full Xbox storefront catalog (games, add-ons, and subscriptions), optionally sorted and/or filtered. With no sort/filter parameters, returns the store's own default (relevance) order. Multiple values for a repeatable filter (genre, price, platform, subscription, age_rating, multiplayer, technical_features, handheld_compatibility) match ANY of them (logical OR); different filter fields combine as logical AND. Cursor-paginated, fixed at 25 items per page.",
+        "operationId": "xbox-browse",
+        "parameters": [
+          {
+            "description": "Opaque pagination cursor from a previous response's next_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "default": "relevance",
+            "description": "Sort order",
+            "enum": [
+              "relevance",
+              "release_date_desc",
+              "most_popular",
+              "price_asc",
+              "price_desc",
+              "most_wishlisted",
+              "discount_desc",
+              "title_asc",
+              "title_desc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Genre filter (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "Action & adventure",
+                "Card & board",
+                "Casino",
+                "Classics",
+                "Companion",
+                "Educational",
+                "Family & kids",
+                "Fighting",
+                "Multi-Player Online Battle Arena",
+                "Music",
+                "Other",
+                "Platformer",
+                "Puzzle & trivia",
+                "Racing & flying",
+                "Role playing",
+                "Shooter",
+                "Simulation",
+                "Sports",
+                "Strategy",
+                "Tools",
+                "Word"
+              ],
+              "type": "string"
+            },
+            "name": "genre",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Price-band filter (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "OnSale",
+                "0",
+                "0.01To5",
+                "5To10",
+                "10To20",
+                "20To40",
+                "40To60",
+                "60To"
+              ],
+              "type": "string"
+            },
+            "name": "price",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Platform filter (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "XboxSeriesX|S",
+                "XboxOne",
+                "PC",
+                "Handheld",
+                "CloudGaming",
+                "XboxPlayAnywhere"
+              ],
+              "type": "string"
+            },
+            "name": "platform",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Subscription filter, by the subscription's own product id (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "CFQ7TTC0KHS0",
+                "CFQ7TTC0P85B",
+                "CFQ7TTC0K5DJ",
+                "CFQ7TTC0K6L8",
+                "CFQ7TTC0KGQ8",
+                "CFQ7TTC0K5DH",
+                "CFQ7TTC0QH5H"
+              ],
+              "type": "string"
+            },
+            "name": "subscription",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "ESRB age-rating filter (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "ESRB:EC",
+                "ESRB:E",
+                "ESRB:E10",
+                "ESRB:T",
+                "ESRB:M",
+                "ESRB:AO",
+                "ESRB:RPEveryone",
+                "ESRB:RPMature",
+                "ESRB:RPTeen",
+                "ESRB:UR"
+              ],
+              "type": "string"
+            },
+            "name": "age_rating",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Multiplayer-mode filter (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "CrossPlatformMultiplayer",
+                "CrossPlatformCoop",
+                "SinglePlayer",
+                "OnlineMultiplayerWithGold",
+                "CoopSupportOnline",
+                "CoopSupportLocal",
+                "LocalMultiplayer"
+              ],
+              "type": "string"
+            },
+            "name": "multiplayer",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Technical-feature filter (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "CapabilityXboxEnhanced",
+                "ConsoleGen9Optimized",
+                "ConsoleCrossGen",
+                "Capability4k",
+                "CapabilityHDR",
+                "60fps",
+                "120fps",
+                "RayTracing"
+              ],
+              "type": "string"
+            },
+            "name": "technical_features",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Handheld compatibility filter (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "VERIFIED",
+                "PLAYABLE",
+                "UNSUPPORTED",
+                "UNKNOWN"
+              ],
+              "type": "string"
+            },
+            "name": "handheld_compatibility",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Supported-language filter, by BCP-47 tag (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "ar-SA",
+                "zh-CN",
+                "zh-TW",
+                "cs-CZ",
+                "da-DK",
+                "nl-NL",
+                "en-GB",
+                "en-US",
+                "fi-FI",
+                "fr-FR",
+                "de-DE",
+                "el-GR",
+                "he-IL",
+                "hu-HU",
+                "it-IT",
+                "ja-JP",
+                "ko-KR",
+                "nb-NO",
+                "pl-PL",
+                "pt-BR",
+                "pt-PT",
+                "ru-RU",
+                "sk-SK",
+                "es-MX",
+                "es-ES",
+                "sv-SE",
+                "tr-TR"
+              ],
+              "type": "string"
+            },
+            "name": "supported_language",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Accessibility-feature filter (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "AccessibilityOnLaunch",
+                "AdjustableDifficulty",
+                "OnDemandTutorials",
+                "Pausable",
+                "ProgressSavingOptions",
+                "MonoSound",
+                "CustomVolumeControls",
+                "NarratedGameMenus",
+                "StereoSound",
+                "SpatialAudio",
+                "SteadyCamera",
+                "ContrastOptions",
+                "ColorOptions",
+                "SubtitleOptions",
+                "AdjustableTextSize",
+                "AdjustableInputSensitivity",
+                "BasicInputRemapping",
+                "TtsSttCommunications",
+                "InputRemapping",
+                "PlayableWithButtonsOnly",
+                "FullKeyboardSupport",
+                "PlayableWithMouseOnly",
+                "PlayableWithTouchOnly",
+                "NoButtonHolds",
+                "PlayableWithoutMotionControls",
+                "NoQuickTimeEvents",
+                "PlayableWithoutTouchControls",
+                "SingleStickGameplay",
+                "StickInversion"
+              ],
+              "type": "string"
+            },
+            "name": "accessibility",
+            "type": "array"
+          },
+          {
+            "default": "en-US",
+            "description": "Display locale (BCP-47)",
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/xbox.browseResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse the Xbox catalog, with optional sort and filters",
+        "tags": [
+          "xbox"
+        ]
+      }
+    },
+    "/xbox/collection": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of a named, editorially curated Xbox collection (e.g. Top Free Games, Top Paid Games, Optimized for Series X|S, Xbox Play Anywhere). Pages forward via an opaque cursor: pass the previous response's next_cursor to fetch the next page. This is a partial, non-exhaustive list of known collection ids -- there is no discovery endpoint for the full set.",
+        "operationId": "xbox-collection",
+        "parameters": [
+          {
+            "description": "Curated collection to fetch",
+            "enum": [
+              "TopFreeGames",
+              "TopPaidGames",
+              "OptimizedSeriesXS",
+              "XboxPlayAnywhere"
+            ],
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "TopFreeGames"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous response's next_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "default": "en-US",
+            "description": "Display locale (BCP-47)",
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/xbox.collectionResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one page of a curated Xbox collection",
+        "tags": [
+          "xbox"
+        ]
+      }
+    },
+    "/xbox/game": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns Xbox catalog details for a single product id: title, description, publisher, categories, supported platforms, content rating, price, preorder status, media (box art, poster, hero art), trailers, and which subscriptions (e.g. Game Pass) include it.",
+        "operationId": "xbox-game",
+        "parameters": [
+          {
+            "description": "Xbox catalog product id",
+            "in": "query",
+            "name": "product_id",
+            "required": true,
+            "type": "string",
+            "x-example": "9PK3G146XXVF"
+          },
+          {
+            "default": "en-US",
+            "description": "Display locale (BCP-47)",
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/xbox.gameResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get Xbox catalog details for a single product",
+        "tags": [
+          "xbox"
+        ]
+      }
+    },
+    "/xbox/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a product's aggregate star-rating breakdown (average, total, and per-star counts) and up to item_count written reviews, optionally sorted and/or filtered to one star rating. A product with no reviews yet (e.g. a pre-order) returns a null ratings summary and an empty reviews list, not an error.",
+        "operationId": "xbox-reviews",
+        "parameters": [
+          {
+            "description": "Xbox catalog product id",
+            "in": "query",
+            "name": "product_id",
+            "required": true,
+            "type": "string",
+            "x-example": "BT5P2X999VH2"
+          },
+          {
+            "default": 10,
+            "description": "Number of reviews to return (1-25)",
+            "in": "query",
+            "name": "item_count",
+            "type": "integer"
+          },
+          {
+            "default": "MostHelpful",
+            "description": "Review sort order",
+            "enum": [
+              "MostHelpful",
+              "MostRecent"
+            ],
+            "in": "query",
+            "name": "order_by",
+            "type": "string"
+          },
+          {
+            "description": "Only return reviews with this exact star rating (1-5); omit for all ratings",
+            "in": "query",
+            "name": "star_filter",
+            "type": "integer"
+          },
+          {
+            "default": "en-US",
+            "description": "Display locale (BCP-47)",
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/xbox.reviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get ratings and reviews for an Xbox catalog product",
+        "tags": [
+          "xbox"
+        ]
+      }
+    },
+    "/xbox/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of Xbox search results for a keyword, scoped to a category (games, add-ons, or hardware) and optionally sorted/filtered with the same parameters as /xbox/browse. Cursor-paginated.",
+        "operationId": "xbox-search",
+        "parameters": [
+          {
+            "description": "Search keyword",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string",
+            "x-example": "halo"
+          },
+          {
+            "default": "games",
+            "description": "Result category",
+            "enum": [
+              "games",
+              "addons",
+              "hardware"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Opaque pagination cursor from a previous response's next_cursor",
+            "in": "query",
+            "name": "cursor",
+            "type": "string"
+          },
+          {
+            "default": "relevance",
+            "description": "Sort order",
+            "enum": [
+              "relevance",
+              "release_date_desc",
+              "most_popular",
+              "price_asc",
+              "price_desc",
+              "most_wishlisted",
+              "discount_desc",
+              "title_asc",
+              "title_desc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Genre filter (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "Action & adventure",
+                "Card & board",
+                "Casino",
+                "Classics",
+                "Companion",
+                "Educational",
+                "Family & kids",
+                "Fighting",
+                "Multi-Player Online Battle Arena",
+                "Music",
+                "Other",
+                "Platformer",
+                "Puzzle & trivia",
+                "Racing & flying",
+                "Role playing",
+                "Shooter",
+                "Simulation",
+                "Sports",
+                "Strategy",
+                "Tools",
+                "Word"
+              ],
+              "type": "string"
+            },
+            "name": "genre",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Price-band filter (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "OnSale",
+                "0",
+                "0.01To5",
+                "5To10",
+                "10To20",
+                "20To40",
+                "40To60",
+                "60To"
+              ],
+              "type": "string"
+            },
+            "name": "price",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Platform filter (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "XboxSeriesX|S",
+                "XboxOne",
+                "PC",
+                "Handheld",
+                "CloudGaming",
+                "XboxPlayAnywhere"
+              ],
+              "type": "string"
+            },
+            "name": "platform",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Subscription filter, by the subscription's own product id (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "CFQ7TTC0KHS0",
+                "CFQ7TTC0P85B",
+                "CFQ7TTC0K5DJ",
+                "CFQ7TTC0K6L8",
+                "CFQ7TTC0KGQ8",
+                "CFQ7TTC0K5DH",
+                "CFQ7TTC0QH5H"
+              ],
+              "type": "string"
+            },
+            "name": "subscription",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "ESRB age-rating filter (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "ESRB:EC",
+                "ESRB:E",
+                "ESRB:E10",
+                "ESRB:T",
+                "ESRB:M",
+                "ESRB:AO",
+                "ESRB:RPEveryone",
+                "ESRB:RPMature",
+                "ESRB:RPTeen",
+                "ESRB:UR"
+              ],
+              "type": "string"
+            },
+            "name": "age_rating",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Multiplayer-mode filter (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "CrossPlatformMultiplayer",
+                "CrossPlatformCoop",
+                "SinglePlayer",
+                "OnlineMultiplayerWithGold",
+                "CoopSupportOnline",
+                "CoopSupportLocal",
+                "LocalMultiplayer"
+              ],
+              "type": "string"
+            },
+            "name": "multiplayer",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Technical-feature filter (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "CapabilityXboxEnhanced",
+                "ConsoleGen9Optimized",
+                "ConsoleCrossGen",
+                "Capability4k",
+                "CapabilityHDR",
+                "60fps",
+                "120fps",
+                "RayTracing"
+              ],
+              "type": "string"
+            },
+            "name": "technical_features",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Handheld compatibility filter (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "VERIFIED",
+                "PLAYABLE",
+                "UNSUPPORTED",
+                "UNKNOWN"
+              ],
+              "type": "string"
+            },
+            "name": "handheld_compatibility",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Supported-language filter, by BCP-47 tag (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "ar-SA",
+                "zh-CN",
+                "zh-TW",
+                "cs-CZ",
+                "da-DK",
+                "nl-NL",
+                "en-GB",
+                "en-US",
+                "fi-FI",
+                "fr-FR",
+                "de-DE",
+                "el-GR",
+                "he-IL",
+                "hu-HU",
+                "it-IT",
+                "ja-JP",
+                "ko-KR",
+                "nb-NO",
+                "pl-PL",
+                "pt-BR",
+                "pt-PT",
+                "ru-RU",
+                "sk-SK",
+                "es-MX",
+                "es-ES",
+                "sv-SE",
+                "tr-TR"
+              ],
+              "type": "string"
+            },
+            "name": "supported_language",
+            "type": "array"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Accessibility-feature filter (repeatable)",
+            "in": "query",
+            "items": {
+              "enum": [
+                "AccessibilityOnLaunch",
+                "AdjustableDifficulty",
+                "OnDemandTutorials",
+                "Pausable",
+                "ProgressSavingOptions",
+                "MonoSound",
+                "CustomVolumeControls",
+                "NarratedGameMenus",
+                "StereoSound",
+                "SpatialAudio",
+                "SteadyCamera",
+                "ContrastOptions",
+                "ColorOptions",
+                "SubtitleOptions",
+                "AdjustableTextSize",
+                "AdjustableInputSensitivity",
+                "BasicInputRemapping",
+                "TtsSttCommunications",
+                "InputRemapping",
+                "PlayableWithButtonsOnly",
+                "FullKeyboardSupport",
+                "PlayableWithMouseOnly",
+                "PlayableWithTouchOnly",
+                "NoButtonHolds",
+                "PlayableWithoutMotionControls",
+                "NoQuickTimeEvents",
+                "PlayableWithoutTouchControls",
+                "SingleStickGameplay",
+                "StickInversion"
+              ],
+              "type": "string"
+            },
+            "name": "accessibility",
+            "type": "array"
+          },
+          {
+            "default": "en-US",
+            "description": "Display locale (BCP-47)",
+            "in": "query",
+            "name": "locale",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/xbox.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the Xbox catalog, with optional sort and filters",
+        "tags": [
+          "xbox"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "xbox"
+    }
+  ]
+}
