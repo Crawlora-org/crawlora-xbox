@@ -231,25 +231,26 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
         location = param.get("in")
         if location not in {"path", "query"}:
             continue
+        enum_values = param.get("enum") or param.get("items", {}).get("enum") or []
         if location == "path":
             value: Any = "folder/item"
             path_values[param["name"]] = value
-        elif param.get("enum"):
-            value = param["enum"][0]
         elif param.get("type") == "array":
-            value = ["one", "two"]
+            value = [str(enum_values[0]), str(enum_values[-1])] if enum_values else ["one", "two"]
             if not query_array:
                 query_name, query_array = param["name"], True
                 collection_format = param.get("collectionFormat", "csv")
                 separator = {"csv": ",", "ssv": " ", "tsv": "\t", "pipes": "|"}.get(collection_format)
                 if collection_format == "multi":
-                    query_array_expected = "one"
+                    query_array_expected = value[0]
                     query_array_multi = True
                 elif separator is not None:
                     query_array_expected = separator.join(value)
                 else:
-                    query_array_expected = "one"
+                    query_array_expected = value[0]
                 query_value = query_array_expected
+        elif enum_values:
+            value = enum_values[0]
         elif param.get("type") == "integer":
             value = 1
         elif param.get("type") == "number":
@@ -263,10 +264,11 @@ def emit(root: Path, config: dict, spec: dict, assets: Path) -> None:
         if location == "query" and not query_name:
             query_name, query_value = param["name"], value if not isinstance(value, list) else value[0]
         test_params.append(f"{_go_string(str(param['name']))}: {_go_value(value)}")
-        invalid_value = "__invalid_enum__" if location == "query" and param.get("enum") else value
+        invalid_value = value
+        if location == "query" and enum_values:
+            invalid_value = ["__invalid_enum__"] if isinstance(value, list) else "__invalid_enum__"
+            invalid_enum_name = invalid_enum_name or _go_string(str(param["name"]))
         invalid_enum_params.append(f"{_go_string(str(param['name']))}: {_go_value(invalid_value)}")
-        if location == "query" and param.get("enum") and not invalid_enum_name:
-            invalid_enum_name = _go_string(str(param["name"]))
     expected_path = test_meta["path"]
     for name, value in path_values.items():
         expected_path = expected_path.replace("{" + name + "}", urllib.parse.quote(value, safe=""))

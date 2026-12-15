@@ -183,7 +183,9 @@ def _raw_spec(platform: str, *, extra: bool = False) -> dict:
     for suffix, path_suffix in operation_ids:
         operation = _operation(platform, suffix)
         example_parameters = _EXAMPLE_PARAMETERS.get(operation["operationId"])
-        if example_parameters is not None:
+        if example_parameters == []:
+            operation.pop("parameters")
+        elif example_parameters is not None:
             operation["parameters"] = [
                 {"name": name, "in": location, "type": kind, "required": required}
                 for name, location, kind, required in example_parameters
@@ -256,7 +258,7 @@ def _raw_spec(platform: str, *, extra: bool = False) -> dict:
         for operation in methods.values()
         for param in operation.get("parameters", [])
     ):
-        search["parameters"].append({"name": "X-API-Key", "in": "header", "type": "string"})
+        search.setdefault("parameters", []).append({"name": "X-API-Key", "in": "header", "type": "string"})
     if extra:
         extra_op = _operation(platform, "new-feed", description="A useful new feed")
         extra_op["parameters"] = [
@@ -445,7 +447,7 @@ class ContractSyncTests(unittest.TestCase):
                 prepared["securityDefinitions"] = copy.deepcopy(sync._AUTH_DEFINITIONS)
                 search = next(
                     op["get"] for path, op in prepared["paths"].items()
-                    if any(p.get("in") == "header" for p in op["get"]["parameters"])
+                    if any(p.get("in") == "header" for p in op["get"].get("parameters", []))
                 )
                 filtered = [p for p in search["parameters"] if p.get("in") != "header"]
                 if filtered:
